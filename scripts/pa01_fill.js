@@ -11,9 +11,12 @@ const P = JSON.parse(readFileSync(PF, "utf8"));
 
 const T0 = Date.now();
 const step = (m) => console.log(((Date.now() - T0) / 1000).toFixed(1) + "s " + m);
-// 表单新增页地址从参数文件来（oa.baseUrl + oa.templateId），不内置任何公司的 OA
-if (!P.oa || !P.oa.baseUrl || !P.oa.templateId) { console.log("FAIL params missing oa.baseUrl / oa.templateId"); process.exit(1); }
-const URL = String(P.oa.baseUrl).replace(/\/+$/, "") + "/km/review/km_review_main/kmReviewMain.do?method=add&fdTemplateId=" + P.oa.templateId;
+// 表单地址 = 你的 OA 地址 + 模板 ID。模板 ID 是「PA01 出差报销申请」这张表单的编号，全公司共用，
+// 已内置为默认值；表单改版换了号时在参数文件 oa.templateId 覆盖即可。OA 地址不内置（各公司不同）。
+const DEFAULT_TEMPLATE_ID = "190c978de88e6c342c4fecd47c08979f";
+if (!P.oa || !P.oa.baseUrl) { console.log("FAIL params missing oa.baseUrl"); process.exit(1); }
+const TPL_ID = P.oa.templateId || DEFAULT_TEMPLATE_ID;
+const URL = String(P.oa.baseUrl).replace(/\/+$/, "") + "/km/review/km_review_main/kmReviewMain.do?method=add&fdTemplateId=" + TPL_ID;
 const NO = P.tripNo;
 if (!NO || !P.subject || !P.rows || !P.rows.length || !P.attachments || !P.attachments.length) {
   console.log("FAIL params incomplete"); process.exit(1);

@@ -9,8 +9,11 @@
 const { readFileSync } = await import("node:fs");
 const PF = (typeof PA01_PARAMS_PATH !== "undefined" && PA01_PARAMS_PATH) || "./params.json";
 const P = JSON.parse(readFileSync(PF, "utf8"));
-if (!P.oa || !P.oa.baseUrl || !P.oa.templateId) { console.log("FAIL params missing oa.baseUrl / oa.templateId"); process.exit(1); }
-const URL = String(P.oa.baseUrl).replace(/\/+$/, "") + "/km/review/km_review_main/kmReviewMain.do?method=add&fdTemplateId=" + P.oa.templateId;
+// 模板 ID 已内置为默认（PA01 出差报销申请，全公司共用）；表单改版换号时在参数文件 oa.templateId 覆盖
+const DEFAULT_TEMPLATE_ID = "190c978de88e6c342c4fecd47c08979f";
+if (!P.oa || !P.oa.baseUrl) { console.log("FAIL params missing oa.baseUrl"); process.exit(1); }
+const TPL_ID = P.oa.templateId || DEFAULT_TEMPLATE_ID;
+const URL = String(P.oa.baseUrl).replace(/\/+$/, "") + "/km/review/km_review_main/kmReviewMain.do?method=add&fdTemplateId=" + TPL_ID;
 
 const t = await useTaskSpace(P.taskSpace || 0);
 const page = await t.newPage();

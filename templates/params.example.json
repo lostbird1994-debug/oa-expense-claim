@@ -3,7 +3,8 @@
 
   "oa": {
     "baseUrl": "https://oa.yourcompany.com",
-    "templateId": "<这张表单的模板ID：全公司共用、每人相同；在OA新建页地址栏 fdTemplateId= 后面抄来>"
+    "templateId": "",
+    "_templateId说明": "可留空。PA01 的模板ID已内置在脚本里（全公司共用）；只有表单改版换号时，才把新建页地址栏 fdTemplateId= 后面那串填进来"
   },
 
   "tripNo": "<出差申请单号，如 HR1New20260000001>",
