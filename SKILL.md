@@ -11,6 +11,8 @@ description: 在蓝凌 OA 填「PA01 出差报销申请」的通用技能：先�
 
 > 报销合规规则（主题与附件命名、必附材料、审批与邮寄时限、各类费用红线、退回机制）见 `references/expense-policy.md`，填单前先读一遍，按第 6 步逐项核对。
 
+> 蓝凌 OA 表单/弹窗/列表的通用机制与常见坑（拆单分摊、搜索框 tagname、遮罩了换 taskSpace、草稿与作废、列表抓取重试）见 `references/oa-form-tips.md`。
+
 ---
 
 ## 第 0 步：跟用户确认三件事（缺一样就先停下来问）
@@ -100,6 +102,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\ensure-ego-browser.p
 ---
 
 ## 第 4 步：写这一趟的参数文件（JSON）
+
+**先确认拆不拆单**：一张报销单只挂一张出差申请单。这趟行程若跨了两张申请单，就拆成两张单、一趟一个参数文件；一张发票用在两趟/两单上的，按行程金额分摊并在 `desc` 里写明「分摊：本单 XX 元 / 依据」。
+
 
 模板见 `templates/params.example.json`。一趟一个文件，存到工作目录的 `tasks/` 或 `reimbursement-runs/` 下，**文件名带日期和趟次**，别提交进 git（见 `.gitignore`）。建议权限 `chmod 600`（里面有收款账号）。
 
@@ -227,7 +232,9 @@ ego-browser nodejs < "$env:TEMP\run_pa01.js"
 10. **页面会挂会丢**：长表单一次连续填完；中断后先回读字段值再决定是否重填，别从头盲填。
 11. **表单结构不对不填**：跑 `probe_form.js` 发现字段对不上时停下来告诉用户，不要硬写一堆 `miss:`。
 12. **ego-browser upgrade 要先问用户**；用户接管浏览器（ownership 变 `agentDelegatedToUser`）就停手，不得夺回。
-13. **一趟一个参数文件**，别把两趟合一张单；参数文件随单存档（`/tmp` 会被清）。
+13. **一趟一个参数文件**，别把两张申请单合一张单；参数文件随单存档（`/tmp` 会被清）。
+14. **「我创建的」列表抓空不等于没有待办**：渲染慢，重试几次再下结论；草稿没有单号，按标题一起看；列表没金额列，金额去详情页求和。
+15. **在途/驳回的单不能作废**：别反复改地址试删；要清找 OA 管理员，或记入忽略名单不再汇报。
 
 ---
 
@@ -248,5 +255,6 @@ oa-expense-claim-skill/
 └── references/
     ├── field-map.md            # 字段 id ↔ 中文标签（容器内字段）
     ├── troubleshooting.md      # 报错对照
+    ├── oa-form-tips.md         # OA 表单/弹窗/列表通用机制与常见坑
     └── expense-policy.md       # 费用报销内控规则速查（通用口径，不含公司信息）
 ```

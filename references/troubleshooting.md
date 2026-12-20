@@ -18,11 +18,14 @@
 | 页面一堆 `miss:字段名` | 表单版本对不上。跑 `scripts/probe_form.js`，对照 `references/field-map.md` 校准字段名后再填 |
 | 同一弹窗反复点、整页变灰遮罩 | 每点一次叠一层 mask。**换全新 taskSpace** 重开同一 URL（实测能恢复），不要在旧页面死磕 |
 | 弹窗 iframe 有高度、正文为空 | 联动偶发加载失败。等 3~5 秒再读；仍空说明本轮不可靠，停下来告诉用户哪几格没成；连续两次不行换新 taskSpace |
+| 弹窗搜索有多个输入框，填了一个却搜出 0 条 | 各输入框带不同的 `tagname`（如 `KOSTL`/`KTEXT`、`PARTNER`/`NAMEORG1`），只能填对得上的那个，其余留空 |
+| 「关联文档」点搜索弹「请先选择分类」 | 分类树「当前路径」为空。接受 alert，等 2 秒，路径通常已变成「流程管理」，再搜 |
+| 勾了行点确定仍报未选 | 这类 iframe 里的勾选要按坐标真点（`page.mouse.click`），`el.click()` 不生效；点完回读 `checked===true` |
 
 ## 填单
 | 现象 | 原因 / 处理 |
 |---|---|
-| `FAIL params incomplete` | 参数文件缺 `tripNo` / `subject` / `rows` / `attachments`，或没有 `oa.baseUrl` / `oa.templateId` |
+| `FAIL params incomplete` | 参数文件缺 `tripNo` / `subject` / `rows` / `attachments`，或没有 `oa.baseUrl`（模板 ID 有内置默认值，不写也行） |
 | `FAIL relation pick nodlg` | 单号弹窗没开出来：先确认「出差人员」写过（单号「选择」按钮靠它显示）；`spinner_img` 要 remove；两次不行换新 taskSpace，或走「关联文档」兜底 |
 | `FAIL relation pick norow` | 弹窗里没有含该单号的行：单号写错、单还没生效、或出差人不是本人 |
 | 报「单号不能为空」 | 单号是关系字段，手写无效，必须选择器选中 |
