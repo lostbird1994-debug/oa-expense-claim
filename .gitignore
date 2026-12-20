@@ -1,0 +1,19 @@
+# 个人报销参数（含姓名、收款账号、票据路径）
+runs/
+params.json
+*.params.json
+params-*.json
+!templates/params.example.json
+
+# 票据原件与整理结果
+票据/
+报销/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.heic
+
+# 系统文件
+.DS_Store
+Thumbs.db
