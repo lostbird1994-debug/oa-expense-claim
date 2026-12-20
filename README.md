@@ -19,7 +19,8 @@
    ├── templates/params.example.json
    ├── templates/票据清单.md
    ├── references/field-map.md
-   └── references/troubleshooting.md
+   ├── references/troubleshooting.md
+   └── references/expense-policy.md
    ```
 3. 跟 agent 说：「用 oa-expense-claim 技能帮我报这趟差旅费」，然后按它问的答。
 

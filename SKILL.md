@@ -9,6 +9,8 @@ description: 在蓝凌 OA 填「PA01 出差报销申请」的通用技能：先�
 
 > 表单地址、模板 id、人员 id、收款账号、公司代码、成本中心、科目代码，一律从用户的参数文件里来；本技能不内置任何公司的数据。
 
+> 报销合规规则（主题与附件命名、必附材料、审批与邮寄时限、各类费用红线、退回机制）见 `references/expense-policy.md`，填单前先读一遍，按第 6 步逐项核对。
+
 ---
 
 ## 第 0 步：跟用户确认三件事（缺一样就先停下来问）
@@ -241,5 +243,6 @@ oa-expense-claim-skill/
 │   └── 票据清单.md              # 给用户过目的费用清单模板
 └── references/
     ├── field-map.md            # 字段 id ↔ 中文标签（容器内字段）
-    └── troubleshooting.md      # 报错对照
+    ├── troubleshooting.md      # 报错对照
+    └── expense-policy.md       # 费用报销内控规则速查（通用口径，不含公司信息）
 ```
