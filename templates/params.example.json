@@ -3,7 +3,7 @@
 
   "oa": {
     "baseUrl": "https://oa.yourcompany.com",
-    "templateId": "<PA01 出差报销申请 的表单模板 id，新增页地址里 fdTemplateId= 后面那串>"
+    "templateId": "<这张表单的模板ID：全公司共用、每人相同；在OA新建页地址栏 fdTemplateId= 后面抄来>"
   },
 
   "tripNo": "<出差申请单号，如 HR1New20260000001>",
